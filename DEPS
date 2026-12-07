@@ -577,6 +577,7 @@ vars = {
 # Only these hosts are allowed for dependencies in this DEPS file.
 # If you need to add a new host, contact chrome infrastracture team.
 allowed_hosts = [
+  'github.com',
   'android.googlesource.com',
   'aomedia.googlesource.com',
   'boringssl.googlesource.com',
@@ -3104,7 +3105,7 @@ deps = {
     Var('chromium_git') + '/webpagereplay.git' + '@' + Var('webpagereplay_revision'),
 
   'src/third_party/webrtc':
-    Var('webrtc_git') + '/src.git' + '@' + '1f975dfd761af6e5d76d28333191973b258d82a8',
+    'https://github.com/rillanetwork/webrtc.git@a0f29c43cda1aaeabc3c2873628e91a9cc93507a',
 
   # Wuffs' canonical repository is at github.com/google/wuffs, but we use
   # Skia's mirror of Wuffs, the same as in upstream Skia's DEPS file.
