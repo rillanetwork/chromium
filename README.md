@@ -5,11 +5,9 @@ branch of the Chromium fork. Chromium release branches are generated from these
 inputs. They contain upstream Chromium plus the runtime patches; tooling and
 historical build notes are not replayed into every new release.
 
-The current manifest is `releases/158.0.8127.18-simulated.2.json`. It captures the
-runtime implementation through `d3ce0aed26`, including sustained Widevine
-playback with no video presentation. Revision 2 is a candidate: exporting a
-manifest does not assert that new release artifacts have been built or tested.
-Previously built binaries and published revision 1 are unchanged.
+The current candidate, `releases/158.0.8127.18-simulated.3.json`, adds opt-in
+WebRTC DTLS key logging to the revision 2 patch series. The candidate needs a
+build and validation before publication.
 
 ## Layout and ownership
 
@@ -24,10 +22,15 @@ tests/                                  release probes, unit tests, npm lockfile
 docs/                                   behaviour and historical measurements
 ```
 
-The three patches cover (1) simulated media, capabilities, stable telemetry IDs,
-and null sinks; (2) WebCodecs integration; (3) headless Widevine provisioning.
+The patches cover simulated media, WebCodecs, headless Widevine, and WebRTC
+DTLS key logging. The fourth patch pins the WebRTC fork in Chromium's `DEPS`.
+For a Chromium version bump, port the callback to the new upstream WebRTC
+revision, push the commit to the [WebRTC fork](https://github.com/rillanetwork/webrtc),
+and update the `DEPS` pin before exporting. Set `WEBRTC_DTLS_KEYLOGFILE` to
+enable NSS key logging in the unsandboxed sim viewer.
+
 Tests that depend on Chromium internals live inside their implementation patch.
-The CDM decoder fix is part of the media patch, not an optional follow-up.
+The media patch includes the CDM decoder fix.
 
 Edit generated source branches for development, then export the reviewed delta
 back here. Patch files are the source of truth for releases. Do not maintain a
@@ -64,13 +67,13 @@ checkout that is available for this release. These commands do not resume or
 reuse the historical ARM64 build outputs.
 
 ```sh
-python3 tools/prepare.py releases/158.0.8127.18-simulated.2.json \
+python3 tools/prepare.py releases/158.0.8127.18-simulated.3.json \
   --checkout /path/to/chromium/src --dry-run
 
-python3 tools/prepare.py releases/158.0.8127.18-simulated.2.json \
+python3 tools/prepare.py releases/158.0.8127.18-simulated.3.json \
   --checkout /path/to/chromium/src
 
-python3 tools/build.py releases/158.0.8127.18-simulated.2.json \
+python3 tools/build.py releases/158.0.8127.18-simulated.3.json \
   --checkout /path/to/chromium/src --target-cpu x64 --jobs 6
 ```
 
@@ -110,22 +113,22 @@ tree, and `dist` records; use the recorded packaging commit.
 npm ci --prefix tests --ignore-scripts
 
 python3 tools/validate.py \
-  /path/to/chromium/dist/158.0.8127.18-simulated.2/x64/build.json \
+  /path/to/chromium/dist/158.0.8127.18-simulated.3/x64/build.json \
   --checkout /path/to/chromium/src \
   --widevine-cdm /absolute/path/to/WidevineCdm/4.10.3112.0
 
 python3 tools/publish.py \
-  /path/to/chromium/dist/158.0.8127.18-simulated.2/x64/build.json \
+  /path/to/chromium/dist/158.0.8127.18-simulated.3/x64/build.json \
   --checkout /path/to/chromium/src --dry-run
 
 # Optional: create the bound local tag for inspection without pushing anything.
 python3 tools/publish.py \
-  /path/to/chromium/dist/158.0.8127.18-simulated.2/x64/build.json \
+  /path/to/chromium/dist/158.0.8127.18-simulated.3/x64/build.json \
   --checkout /path/to/chromium/src --tag-only
 
 # Explicit publication; use --draft if appropriate.
 python3 tools/publish.py \
-  /path/to/chromium/dist/158.0.8127.18-simulated.2/x64/build.json \
+  /path/to/chromium/dist/158.0.8127.18-simulated.3/x64/build.json \
   --checkout /path/to/chromium/src
 ```
 
@@ -150,7 +153,7 @@ bundle or STUN/TURN. Performance samples are recorded, not used as noisy gates.
 Publication requires every check, unmodified evidence and artifacts, and the
 exact packaging revision. An annotated tag binds the source commit to hashes
 of both build and validation records. Separate tags such as
-`v158.0.8127.18-simulated.2-linux-amd64` and `...-linux-arm64` allow architectures
+`v158.0.8127.18-simulated.3-linux-amd64` and `...-linux-arm64` allow architectures
 to finish independently without overwriting a release. The command pushes the
 packaging branch and exact source tag, then uploads both artifacts, checksums,
 records, and the hashed test-evidence archive. It refuses an existing mismatched

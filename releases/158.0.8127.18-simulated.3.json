@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chromium_version": "158.0.8127.18",
+  "revision": 3,
+  "upstream_tag": "158.0.8127.18",
+  "upstream_commit": "6449d9f9a6a906edff724b7b220199b3fde4615c",
+  "expected_tree": "135dfc3b8b8e3f206ab76fbe64fe2b177fb924c7",
+  "exported_from": "b5e0cf07c19c453f0562ebcb57aa9f49a84d15c9",
+  "series": "patches/158.0.8127.18-simulated.3/series",
+  "patches": [
+    {
+      "path": "patches/158.0.8127.18-simulated.3/0001-simulated-media.patch",
+      "sha256": "b2557737caf3b38deb0a0530ea3c474bbf396ee8abd1e19516b9b0d49ffb5323"
+    },
+    {
+      "path": "patches/158.0.8127.18-simulated.3/0002-webcodecs.patch",
+      "sha256": "81015080bc678d2a46d553d3409cf98df29c1f57aef8be9f08b811c9c92974f6"
+    },
+    {
+      "path": "patches/158.0.8127.18-simulated.3/0003-headless-widevine.patch",
+      "sha256": "2d65e948ade4763e34f8136c246f4dcf71cab3d37d72a22b59812cc9e3e0d3c1"
+    },
+    {
+      "path": "patches/158.0.8127.18-simulated.3/0004-webrtc-dtls-keylog.patch",
+      "sha256": "e5baf42ec84c591c3b484e3b2b1a48d2592c0b6c26952a48087d71f2c73436a6"
+    }
+  ],
+  "configs": {
+    "release": {
+      "path": "configs/158.0.8127.18-simulated.3/linux-release.gnargs",
+      "sha256": "dfd8cfd95780f21f8589c6376ca53459db5ce28ee90ef41e0237e328a04f7217"
+    },
+    "test": {
+      "path": "configs/158.0.8127.18-simulated.3/linux-test.gnargs",
+      "sha256": "30f71893e354fda24e7d7584df5c7de705ee9f2556f78ea944752ca8fde574ca"
+    }
+  },
+  "architectures": [
+    "x64",
+    "arm64"
+  ],
+  "deliverables": [
+    "chrome-deb",
+    "headless-tar"
+  ],
+  "required_checks": [
+    "chrome-media",
+    "compatibility",
+    "media-unit",
+    "shell-media",
+    "widevine-avc1",
+    "widevine-vp9"
+  ],
+  "playwright": "1.65.0",
+  "shaka": "5.3.4",
+  "validation_scope": "Software Widevine temporary sessions; no video presentation; native target runtime required."
+}

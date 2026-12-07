@@ -359,7 +359,11 @@ class ChromiumReplayTest(unittest.TestCase):
     def test_real_series_reconstructs_every_runtime_change(self):
         root = Path(__file__).resolve().parents[1]
         src = Path(os.environ['RILLA_CHROMIUM_SRC'])
-        manifest = root / 'releases/158.0.8127.18-simulated.2.json'
+        for manifest in sorted((root / 'releases').glob('*.json')):
+            with self.subTest(manifest=manifest.name):
+                self.verify_series(root, src, manifest)
+
+    def verify_series(self, root, src, manifest):
         m = common.load_manifest(manifest)
         with tempfile.TemporaryDirectory() as temporary:
             env = dict(os.environ, GIT_INDEX_FILE=str(Path(temporary) / 'index'))
