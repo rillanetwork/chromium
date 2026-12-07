@@ -3301,7 +3301,7 @@ deps = {
     Var('chromium_git') + '/webpagereplay.git' + '@' + Var('webpagereplay_revision'),
 
   'src/third_party/webrtc':
-    'https://github.com/rillanetwork/chromium.git@3ddb108ffb3a60ea7dca992f383093711b86eb40',
+    'https://github.com/rillanetwork/webrtc.git@3ddb108ffb3a60ea7dca992f383093711b86eb40',
 
   # Wuffs' canonical repository is at github.com/google/wuffs, but we use
   # Skia's mirror of Wuffs, the same as in upstream Skia's DEPS file.
