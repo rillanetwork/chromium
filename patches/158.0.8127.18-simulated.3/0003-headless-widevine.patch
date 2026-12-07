@@ -1,6 +1,6 @@
-From d3316252753b65c37dc18772826707d40fd05cb6 Mon Sep 17 00:00:00 2001
+From 51d2ea6033204b515adf434d76ab1cc9038f635c Mon Sep 17 00:00:00 2001
 From: Codex <codex@localhost>
-Date: Mon, 7 Dec 2026 09:34:30 +0000
+Date: Mon, 7 Dec 2026 09:35:02 +0000
 Subject: [PATCH] headless: support provisioned software Widevine CDMs on Linux
 
 ---

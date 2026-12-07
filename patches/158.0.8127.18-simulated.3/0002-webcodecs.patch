@@ -1,6 +1,6 @@
-From 2b102d084de8cffbd8044eee4582e3b4011f5d5c Mon Sep 17 00:00:00 2001
+From 7194eb8450be8e3176f44d4423d7b6b4e44423b6 Mon Sep 17 00:00:00 2001
 From: Codex <codex@localhost>
-Date: Mon, 7 Dec 2026 09:34:30 +0000
+Date: Mon, 7 Dec 2026 09:35:02 +0000
 Subject: [PATCH] blink: preserve WebCodecs support with simulated video
  decoding
 

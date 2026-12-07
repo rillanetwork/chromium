@@ -1,13 +1,27 @@
-From 110533be27d0d5b63c0923daafb103e7c4e8b9d0 Mon Sep 17 00:00:00 2001
+From fec6f0972f463137b3edba50ed97608bda1a1fe3 Mon Sep 17 00:00:00 2001
 From: Codex <codex@localhost>
-Date: Mon, 7 Dec 2026 09:34:30 +0000
+Date: Mon, 7 Dec 2026 09:35:02 +0000
 Subject: [PATCH] webrtc: pin Linux DTLS key logging support
 
 ---
+ .gitmodules        | 2 +-
  DEPS               | 3 ++-
  third_party/webrtc | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
+diff --git a/.gitmodules b/.gitmodules
+index 9e4a957e73..53f87eeec5 100644
+--- a/.gitmodules
++++ b/.gitmodules
+@@ -615,7 +615,7 @@
+ 	url = https://chromium.googlesource.com/webpagereplay
+ [submodule "third_party/webrtc"]
+ 	path = third_party/webrtc
+-	url = https://webrtc.googlesource.com/src
++	url = https://github.com/rillanetwork/webrtc.git
+ [submodule "third_party/wuffs/src"]
+ 	path = third_party/wuffs/src
+ 	url = https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c
 diff --git a/DEPS b/DEPS
 index dab2eb47d1..733475458b 100644
 --- a/DEPS
