@@ -1,11 +1,12 @@
-From 1dca8d1b2fcd1c80db62b1f9fa6e30e645c13a5f Mon Sep 17 00:00:00 2001
+From 110533be27d0d5b63c0923daafb103e7c4e8b9d0 Mon Sep 17 00:00:00 2001
 From: Codex <codex@localhost>
-Date: Mon, 7 Dec 2026 07:26:31 +0000
+Date: Mon, 7 Dec 2026 09:34:30 +0000
 Subject: [PATCH] webrtc: pin Linux DTLS key logging support
 
 ---
- DEPS | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ DEPS               | 3 ++-
+ third_party/webrtc | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/DEPS b/DEPS
 index dab2eb47d1..733475458b 100644
@@ -28,3 +29,10 @@ index dab2eb47d1..733475458b 100644
  
    # Wuffs' canonical repository is at github.com/google/wuffs, but we use
    # Skia's mirror of Wuffs, the same as in upstream Skia's DEPS file.
+diff --git a/third_party/webrtc b/third_party/webrtc
+index bd3d2d3150..3ddb108ffb 160000
+--- a/third_party/webrtc
++++ b/third_party/webrtc
+@@ -1 +1 @@
+-Subproject commit bd3d2d31501d3acabd9bd54a7bb1f615f6e1345b
++Subproject commit 3ddb108ffb3a60ea7dca992f383093711b86eb40

@@ -4,25 +4,25 @@
   "revision": 3,
   "upstream_tag": "158.0.8127.18",
   "upstream_commit": "6449d9f9a6a906edff724b7b220199b3fde4615c",
-  "expected_tree": "135dfc3b8b8e3f206ab76fbe64fe2b177fb924c7",
-  "exported_from": "b5e0cf07c19c453f0562ebcb57aa9f49a84d15c9",
+  "expected_tree": "95f81dc91bb3c4e2067f86288896c6eeb2c66b79",
+  "exported_from": "664d39da87e5feba0d6b74be965bd4a55af4d970",
   "series": "patches/158.0.8127.18-simulated.3/series",
   "patches": [
     {
       "path": "patches/158.0.8127.18-simulated.3/0001-simulated-media.patch",
-      "sha256": "b2557737caf3b38deb0a0530ea3c474bbf396ee8abd1e19516b9b0d49ffb5323"
+      "sha256": "d56ccd5923a7816ac951bf3111beedba6d57e73c04f997181140c2dbe113718e"
     },
     {
       "path": "patches/158.0.8127.18-simulated.3/0002-webcodecs.patch",
-      "sha256": "81015080bc678d2a46d553d3409cf98df29c1f57aef8be9f08b811c9c92974f6"
+      "sha256": "13c15974e3e0401cad29ae5fb203290e7daf348f23eec1bffda76080079aca52"
     },
     {
       "path": "patches/158.0.8127.18-simulated.3/0003-headless-widevine.patch",
-      "sha256": "2d65e948ade4763e34f8136c246f4dcf71cab3d37d72a22b59812cc9e3e0d3c1"
+      "sha256": "a1b3018abaeffa9599825c192f33ff0fca929e489c0c92d9a6d0d71664a469e8"
     },
     {
       "path": "patches/158.0.8127.18-simulated.3/0004-webrtc-dtls-keylog.patch",
-      "sha256": "e5baf42ec84c591c3b484e3b2b1a48d2592c0b6c26952a48087d71f2c73436a6"
+      "sha256": "f5c0a525514c97a014f11473b6adf541d7c3076bef069457fa6c14932df19ba8"
     }
   ],
   "configs": {
