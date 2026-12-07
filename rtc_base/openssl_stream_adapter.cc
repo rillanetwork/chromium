@@ -16,6 +16,14 @@
 #include <openssl/stack.h>
 #include <openssl/tls1.h>
 
+#if defined(OPENSSL_IS_BORINGSSL) && defined(WEBRTC_LINUX) && \
+    !defined(WEBRTC_ANDROID)
+#include <fcntl.h>
+#include <unistd.h>
+
+#include <cstdlib>
+#endif
+
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -78,6 +86,29 @@ constexpr absl::string_view kDtlsSrtpExporterLabel = "EXTRACTOR-dtls_srtp";
 
 namespace webrtc {
 namespace {
+#if defined(OPENSSL_IS_BORINGSSL) && defined(WEBRTC_LINUX) && \
+    !defined(WEBRTC_ANDROID)
+constexpr char kDtlsKeyLogFileEnv[] = "WEBRTC_DTLS_KEYLOGFILE";
+
+void DtlsKeyLogCallback(const SSL*, const char* line) {
+  static const int fd = [] {
+    const char* path = std::getenv(kDtlsKeyLogFileEnv);
+    if (path == nullptr || *path == '\0') {
+      return -1;
+    }
+    return open(path, O_WRONLY | O_APPEND | O_CREAT | O_CLOEXEC, 0600);
+  }();
+  if (fd < 0) {
+    return;
+  }
+
+  // Append each complete line in one write across renderer processes.
+  std::string entry(line);
+  entry.push_back('\n');
+  [[maybe_unused]] const ssize_t result = write(fd, entry.data(), entry.size());
+}
+#endif
+
 // SRTP cipher suite table. `internal_name` is used to construct a
 // colon-separated profile strings which is needed by
 // SSL_CTX_set_tlsext_use_srtp().
@@ -1220,6 +1251,16 @@ SSL_CTX* OpenSSLStreamAdapter::SetupSSLContext() {
 
 #if defined(OPENSSL_IS_BORINGSSL) || (OPENSSL_VERSION_NUMBER >= 0x30000000L)
   SSL_CTX_set_options(ctx, SSL_OP_NO_TICKET);
+#endif
+
+#if defined(OPENSSL_IS_BORINGSSL) && defined(WEBRTC_LINUX) && \
+    !defined(WEBRTC_ANDROID)
+  if (ssl_mode_ == SSL_MODE_DTLS) {
+    const char* path = std::getenv(kDtlsKeyLogFileEnv);
+    if (path != nullptr && *path != '\0') {
+      SSL_CTX_set_keylog_callback(ctx, DtlsKeyLogCallback);
+    }
+  }
 #endif
 
   return ctx;
